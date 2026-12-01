@@ -1,0 +1,3 @@
+model,p,test RMSE,test R2
+"linear, log(age)",8,7.651769664732512,0.8037388731645765
+"linear, log(age) + w/b instead of water",8,7.6002930786766685,0.806370648613518

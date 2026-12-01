@@ -1,0 +1,3 @@
+model,test acc
+KNN K=9 with StandardScaler,0.7960199004975125
+KNN K=9 without scaler,0.8009950248756219

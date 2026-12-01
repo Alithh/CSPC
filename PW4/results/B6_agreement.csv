@@ -1,0 +1,4 @@
+K-Means version (k=3),agreement
+"(i) scaled, 13 measurements",0.9662921348314607
+"(ii) raw, unscaled",0.702247191011236
+(iii) first 2 PCs of scaled data,0.9662921348314607
