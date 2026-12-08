@@ -81,3 +81,83 @@ Pearson and Spearman agree, so it is roughly linear and not driven by outliers. 
 correlation only and does not prove that ageing causes the drop. The fitted slope is in the
 legend of the plot: [copy the value, in bpm per year].
 
+
+PW4:
+Session A: 25 duplicates removed, which leaves 1005 rows.
+Linear regression: test R² is 0.58.
+Polynomial regression: degree 3 is best (test R² 0.88). Degree 4 overfits: 494 features for 804 training rows gives test R² of −4.2.
+KNN uses K = 7 and the decision tree uses depth 5, whose root question is age ≤ 42 days.
+A false positive (FP) is the dangerous mistake. Precision controls it, so I chose threshold 0.9.
+Session B:
+On raw data, PC1 is 99.8% proline because proline has a huge scale.
+After scaling, 8 components keep 90% of the variance.
+The elbow plot gives k = 3.
+Agreement with the cultivars is 0.966 on scaled data, 0.702 on raw data and 0.966 on the first 2 PCs.
+Command that reproduces everything: snakemake --cores 1
+
+PW5: Where was the earthquake, and how strong?
+
+Step 1 – The record
+![](PW5/figures/step1_record.png)
+![](PW5/figures/step1_zoom60.png)
+The sampling rate is 100 Hz. The first, weaker shaking (P-wave) is clearest on Z.
+The later, stronger shaking (S-wave) is largest on N and E.
+The station is not really still before the earthquake: there is always a small background noise.
+
+Step 2 – The spectrum
+![](PW5/figures/step2a_fft.png)
+![](PW5/figures/step2b_loglog.png)
+fftfreq turns the array index into a real frequency in Hz.
+The spectrum is mirrored around 0 Hz because the signal is real: the negative frequencies are a copy of the positive ones.
+The background noise is strongest around 0.1–0.3 Hz (the microseism, from ocean waves).
+The earthquake adds most of its energy between about 0.5 and 10 Hz.
+
+Step 3 – Inverse FFT and band-pass filter
+![](PW5/figures/step3b_filtered.png)
+![](PW5/figures/step3c_removed.png)
+np.allclose gives True: fft followed by ifft gives back the original signal, so the only change after filtering is the frequencies we deleted.
+I chose 0.5 Hz to remove the microseism, and 10 Hz because above it the earthquake is not stronger than the noise.
+Z - clean shows a slow wave over the whole record: this is the microseism noise that was removed.
+
+Step 4 – The envelope
+![](PW5/figures/step4_envelopes.png)
+With a 0.05 s window the envelope still follows each oscillation, so it is spiky and noisy.
+With a 5 s window it is very smooth but smeared in time: the shaking seems to start earlier and the peak is flattened.
+0.5 s is a good compromise.
+
+Step 5 – Arrival times
+![](PW5/figures/step5_arrivals.png)
+tP = 108.4 s, tS = 144.1 s. The maximum of the horizontal envelope is at 152.0 s, about 8 s after tS.
+The maximum is not the arrival: the wave has already arrived several seconds before. Using it would make tS - tP too large, so R would be too large (about 8.6 km for every second).
+
+Step 6 – Distance
+R = 306 km. An error of 1 s in tS changes R by about 8.6 km.
+Origin time: t0 = tP - R/vP = 59.0 s.
+
+Step 7 – Spectrogram
+![](PW5/figures/step7_spectrogram.png)
+The P-wave arrives with the highest frequencies, the S-wave with lower ones, and the surface waves with the lowest.
+The spectrogram shows which frequencies are present and at what time; the single spectrum of step 2 only shows which frequencies are present, not when.
+
+Step 8 – Magnitude
+PGV = 1.51 cm/s, M = 6.7.
+log10 R corrects for distance: waves get weaker as they travel. Without it, the same earthquake recorded twice as far away would get a magnitude about 0.55 lower (log10 2 / 0.55).
+For one magnitude unit more at the same distance, PGV is 10^0.55 ≈ 3.5 times larger.
+
+Step 9 – The whole system
+| Record | tP (s) | tS (s) | R (km) | PGV (cm/s) | M |
+|---|---|---|---|---|---|
+| A | 108.4 | 144.1 | 306 | 1.51 | 6.7 |
+| B | 84.3 | 102.4 | 156 | 0.57 | 5.4 |
+Earthquake B was closer (156 km), and earthquake A was stronger (M 6.7).
+
+Step 10 – Snakemake
+(a) After deleting results/, both rules run.
+(b) Running again: "Nothing to be done", because all outputs are newer than their inputs.
+(c) Changing only report.py: only the report rule reruns.
+(d) Changing b in analyse.py: both analyse and report rerun, because report uses events.csv.
+This is what we want: only the steps affected by a change are redone.
+Command that reproduces everything: snakemake --cores 1
+
+
+
