@@ -23,6 +23,10 @@ PW2 --- Lab A
 - Mean acceleration measured: **X.XX m/s²** (close to −9.81, so the object is in free fall). Std: **Y.YY m/s²**.
 - Why acceleration is noisy: each derivative divides small differences between noisy neighbouring points by a small Δt, so the noise gets amplified, and applying it twice amplifies it twice.
 - Integrating back: the recovered position matched the original within **Z.ZZ m**, because integration sums values and the random noise largely cancels out.
+Bonus — 2D trajectory
+Computed vx and vy with np.gradient on x and y separately, then speed = √(vx² + vy²). Mean speed: **S.SS m/s**. The speed curve is slightly noisy because differentiation amplifies tracking noise.
+
+![trajectory](PW2/Lab%20A/trajectory.png)
 
 
 PW3 - Data, Distributions, Testing, Causation
