@@ -28,6 +28,22 @@ Computed vx and vy with np.gradient on x and y separately, then speed = √(vx²
 
 ![trajectory](PW2/Lab%20A/trajectory.png)
 
+PW2 --- Lab B
+
+Part 2 — Comparing methods
+- On f(x) = (x−3)²+1, all three methods reached x = 3: on a convex problem they agree.
+- On g(x) = x⁴−3x²+x+5 from x0 = 0: gradient descent and SLSQP found the global minimum x ≈ −1.30, but Newton landed on x ≈ 0.17 where g'' < 0, which is a **maximum**, not a minimum. Newton only solves g'(x) = 0, so it finds any stationary point.
+- From x0 = 2: gradient descent and Newton found the local minimum x ≈ 1.13, while SLSQP reached x ≈ −1.30.
+- Lesson: on complicated landscapes, the starting point and the algorithm change the answer.
+
+Part 3 — Reaction rate
+Fitted rate constant k = **X.XXX** (expected ≈ 0.25). ![kinetics](PW2/Lab%20B/kinetics.png)
+
+Part 4 — Equilibrium
+Newton and SLSQP agree: x = 0.667, so H₂ = I₂ = 0.333 mol and HI = 1.333 mol. ![equilibrium](PW2/Lab%20B/equilibrium.png)
+
+Part 5 — Titration
+Equivalence point at **V ≈ XX mL**, where the pH slope peaks. ![titration](PW2/Lab%20B/titration.png)
 
 PW3 - Data, Distributions, Testing, Causation
 
