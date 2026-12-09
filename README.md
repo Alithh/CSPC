@@ -18,6 +18,12 @@ PW1 - Lab B
 - The observed decay counts decrease over time, consistent with exponential decay.
 - Comparing to the analytical law N0·e^(-λt) with λ = 0.3, the two curves [matched closely / diverged somewhat] - fill in based on what you actually saw in figure.png.
 - The Snakemake pipeline runs plot_STUDENT.py to regenerate figure.png from decay_observed.csv, and only reruns when the input data or script changes.
+PW2 --- Lab A
+
+- Mean acceleration measured: **X.XX m/s²** (close to −9.81, so the object is in free fall). Std: **Y.YY m/s²**.
+- Why acceleration is noisy: each derivative divides small differences between noisy neighbouring points by a small Δt, so the noise gets amplified, and applying it twice amplifies it twice.
+- Integrating back: the recovered position matched the original within **Z.ZZ m**, because integration sums values and the random noise largely cancels out.
+
 
 PW3 - Data, Distributions, Testing, Causation
 
